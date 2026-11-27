@@ -22,7 +22,7 @@ Claude Code 세션 안에서:
 
 - Claude Code **와 별도로 Python 3.11 이상이 설치되어 있어야 합니다.** Claude Code에는 파이썬이 포함되어 있지 않습니다. macOS·Linux는 대개 `python3`가 이미 있고, Windows는 [python.org](https://www.python.org/downloads/)에서 설치하면서 "Add python.exe to PATH"를 체크하거나 `winget install Python.Python.3.12`로 설치합니다. 스킬은 시작할 때 버전을 확인하고 없으면 설치 방법을 안내한 뒤 멈춥니다.
 - 스크립트는 표준 라이브러리만 씁니다. PDF 입력에만 `pip install pypdf`(또는 pymupdf / pdfminer.six)가 필요합니다.
-- 외부 API 키는 필요 없습니다. Crossref·OpenAlex는 공개 API를 그대로 쓰며, 환경변수 `REFCHECK_MAILTO`에 연락용 이메일을 넣으면 두 서비스의 polite pool로 조회합니다(선택).
+- 외부 API 키는 필요 없습니다. Crossref·OpenAlex는 공개 API를 그대로 씁니다.
 
 ## 사용 / Usage
 
@@ -72,7 +72,7 @@ The tool never solves CAPTCHAs, never logs in, and never works around access blo
 | `kns.cnki.net`, `oversea.cnki.net` | cnki_search.py | 제목·저자 검색어 | 중국어 문헌 1회 조회 (CAPTCHA가 나오면 중단) |
 | Claude의 WebSearch / WebFetch 도구 | SKILL.md 지시에 따라 Claude가 호출 | 검색어, 공개 기록 페이지 URL | 학술 DB·발행기관·웹 검색 |
 
-선택 사항인 `REFCHECK_MAILTO` 환경변수를 설정하면 그 이메일이 Crossref·OpenAlex 요청에 `mailto` 매개변수로 함께 전송됩니다(두 서비스의 polite pool 식별용). 설정하지 않으면 보내지 않습니다. 스크립트는 로그인·쿠키·CAPTCHA 우회를 하지 않으며, 접근이 막힌 사이트는 `blocked`로 기록하고 넘어갑니다.
+선택 사항으로 환경변수 `REFCHECK_MAILTO`에 연락용 이메일을 넣어 두면 그 이메일이 Crossref·OpenAlex 요청에 `mailto` 매개변수로 함께 전송됩니다. 두 서비스는 연락처를 밝힌 프로그램을 더 안정적인 서버(polite pool)로 보내 주며, 그 이메일은 서버에 과부하가 생겼을 때 연락하는 용도로만 씁니다. 설정하지 않으면 아무것도 보내지 않고 익명으로 조회하며 기능은 같습니다. 스크립트는 로그인·쿠키·CAPTCHA 우회를 하지 않으며, 접근이 막힌 사이트는 `blocked`로 기록하고 넘어갑니다.
 
 *The scripts send only the bibliographic text of each reference (and its DOI) to Crossref, doi.org, OpenAlex and, for Chinese-script items, one CNKI search page. Nothing else leaves the machine, nothing is stored remotely, and results are written only to the local working folder. No credentials are used or requested.*
 
