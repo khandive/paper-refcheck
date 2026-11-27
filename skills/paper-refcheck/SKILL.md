@@ -29,6 +29,13 @@ python -X utf8 -I ${CLAUDE_SKILL_DIR}/scripts/report.py        <work>/work.json 
 
 ## 0. Set up
 
+0. **Preflight — Python is required and is not part of Claude Code.** Run `python --version` (on macOS/Linux also try
+   `python3 --version`). You need **3.11 or newer**. If the command is missing or older, stop and tell the user
+   how to install it before anything else: Windows → https://www.python.org/downloads/ (tick "Add python.exe to PATH")
+   or `winget install Python.Python.3.12`; macOS → `brew install python` or python.org; Linux → the distro package
+   (`sudo apt install python3`). For PDF input also check `python -c "import pypdf"` and, if it fails, ask the user to run
+   `pip install pypdf`. Do **not** fall back to grading by hand without the scripts: the 15-search cap, the search log,
+   the B/F rule checks and the report all depend on them.
 1. Create a working folder in the current project, e.g. `refcheck-<short-slug>/`, with an empty `input/` inside it.
    The downloaded page or PDF goes in `input/` and nothing else; never run an interpreter *from* that folder.
 2. Get the paper:

@@ -18,7 +18,11 @@ Claude Code 세션 안에서:
 
 플러그인 없이 쓰려면 `skills/paper-refcheck` 폴더를 `~/.claude/skills/paper-refcheck/`(개인) 또는 프로젝트의 `.claude/skills/paper-refcheck/`에 복사합니다.
 
-요구 사항: Python 3.11 이상(표준 라이브러리만 사용). PDF 입력에는 `pip install pypdf`(또는 pymupdf / pdfminer.six)가 필요합니다. 외부 API 키는 필요 없습니다. Crossref·OpenAlex는 공개 API를 그대로 쓰며, 환경변수 `REFCHECK_MAILTO`에 연락용 이메일을 넣으면 두 서비스의 polite pool로 조회합니다(선택).
+**요구 사항 / Requirements**
+
+- Claude Code **와 별도로 Python 3.11 이상이 설치되어 있어야 합니다.** Claude Code에는 파이썬이 포함되어 있지 않습니다. macOS·Linux는 대개 `python3`가 이미 있고, Windows는 [python.org](https://www.python.org/downloads/)에서 설치하면서 "Add python.exe to PATH"를 체크하거나 `winget install Python.Python.3.12`로 설치합니다. 스킬은 시작할 때 버전을 확인하고 없으면 설치 방법을 안내한 뒤 멈춥니다.
+- 스크립트는 표준 라이브러리만 씁니다. PDF 입력에만 `pip install pypdf`(또는 pymupdf / pdfminer.six)가 필요합니다.
+- 외부 API 키는 필요 없습니다. Crossref·OpenAlex는 공개 API를 그대로 쓰며, 환경변수 `REFCHECK_MAILTO`에 연락용 이메일을 넣으면 두 서비스의 polite pool로 조회합니다(선택).
 
 ## 사용 / Usage
 
