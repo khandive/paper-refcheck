@@ -1,0 +1,22 @@
+{
+  "name": "paper-refcheck",
+  "description": "Reference existence (hallucination) check for academic papers: every reference, C/B/F/U grades, paper verdict.",
+  "owner": {
+    "name": "khandive",
+    "url": "https://github.com/khandive"
+  },
+  "plugins": [
+    {
+      "name": "paper-refcheck",
+      "source": "./",
+      "description": "Verify that every reference in a paper actually exists (C/B/F/U grading, paper verdict, Markdown report).",
+      "category": "research",
+      "tags": [
+        "references",
+        "citations",
+        "hallucination-check",
+        "bibliography"
+      ]
+    }
+  ]
+}

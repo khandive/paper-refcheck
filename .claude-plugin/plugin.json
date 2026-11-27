@@ -1,0 +1,21 @@
+{
+  "name": "paper-refcheck",
+  "version": "0.1.0",
+  "description": "Reference hallucination check for a whole paper: extract every reference, confirm each cited work exists (DOI, Crossref, OpenAlex, KCI, RISS, PubMed, CNKI, publishers, web), grade C/B/F/U, report a paper-level verdict.",
+  "author": {
+    "name": "khandive",
+    "url": "https://github.com/khandive"
+  },
+  "license": "MIT",
+  "keywords": [
+    "references",
+    "citations",
+    "hallucination",
+    "bibliography",
+    "verification",
+    "참고문헌",
+    "参考文献"
+  ],
+  "homepage": "https://github.com/khandive/paper-refcheck",
+  "repository": "https://github.com/khandive/paper-refcheck"
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+# working folders created while checking a paper
+refcheck-*/
+input/
+work.json
+refs.json
+summary.json
+report.md
+!README.md
+.DS_Store
+Thumbs.db
