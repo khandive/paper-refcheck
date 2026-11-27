@@ -57,6 +57,21 @@ Claude Code에서 다음처럼 말하면 스킬이 실행됩니다.
 
 The tool never solves CAPTCHAs, never logs in, and never works around access blocks; sites that block automated access are recorded as `blocked` and the item is graded on what remains.
 
+## 네트워크 접근과 데이터 처리 / Network access and data handling
+
+이 플러그인의 스크립트가 외부로 보내는 것은 **참고문헌 항목의 서지 텍스트**(저자·제목·학술지·연도 등)와 DOI뿐입니다. 논문 본문, 사용자 정보, 작업 폴더의 다른 파일은 보내지 않으며, 어떤 결과도 외부에 저장하지 않습니다. 모든 결과는 로컬 작업 폴더의 `refs.json`·`work.json`·`report.md`에만 기록됩니다.
+
+| 접근 대상 | 스크립트 | 보내는 것 | 목적 |
+|---|---|---|---|
+| `api.crossref.org`, `doi.org` | resolve_refs.py | DOI, 서지 텍스트 | DOI 해석, 서지 후보 조회 |
+| `api.openalex.org` | resolve_refs.py | 서지 텍스트 | 서지 후보 조회 |
+| `kns.cnki.net`, `oversea.cnki.net` | cnki_search.py | 제목·저자 검색어 | 중국어 문헌 1회 조회 (CAPTCHA가 나오면 중단) |
+| Claude의 WebSearch / WebFetch 도구 | SKILL.md 지시에 따라 Claude가 호출 | 검색어, 공개 기록 페이지 URL | 학술 DB·발행기관·웹 검색 |
+
+선택 사항인 `REFCHECK_MAILTO` 환경변수를 설정하면 그 이메일이 Crossref·OpenAlex 요청에 `mailto` 매개변수로 함께 전송됩니다(두 서비스의 polite pool 식별용). 설정하지 않으면 보내지 않습니다. 스크립트는 로그인·쿠키·CAPTCHA 우회를 하지 않으며, 접근이 막힌 사이트는 `blocked`로 기록하고 넘어갑니다.
+
+*The scripts send only the bibliographic text of each reference (and its DOI) to Crossref, doi.org, OpenAlex and, for Chinese-script items, one CNKI search page. Nothing else leaves the machine, nothing is stored remotely, and results are written only to the local working folder. No credentials are used or requested.*
+
 ## 폴더 구조 / Layout
 
 ```
