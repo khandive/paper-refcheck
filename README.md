@@ -1,9 +1,10 @@
-# paper-refcheck
+# 논문 참고문헌 실재 확인(hallucination check) 스킬
 
-**논문 참고문헌 실재 확인(hallucination check) 스킬 for Claude Code.**
+** 경향신문 <유령문헌의 습격> 기획**
 논문 한 편의 참고문헌을 **전부** 뽑아, 인용된 문헌이 실제로 존재하는지 공개 서지 데이터베이스와 발행기관 자료로 확인하고, 항목마다 C/B/F/U 등급을 매긴 뒤 논문 단위 판정과 보고서를 만듭니다.
 
-*A Claude Code skill that extracts every reference of a paper, confirms each cited work exists (DOI → Crossref/OpenAlex → KCI·RISS·국회도서관·국립중앙도서관·PubMed·CNKI → publisher/repository → web search), grades each C/B/F/U within a 15-search cap, and writes a paper-level verdict and Markdown report.*
+*A Claude Code
+skill that extracts every reference of a paper, confirms each cited work exists (DOI → Crossref/OpenAlex → KCI·RISS·국회도서관·국립중앙도서관·PubMed·CNKI → publisher/repository → web search), grades each C/B/F/U within a 15-search cap, and writes a paper-level verdict and Markdown report.*
 
 ## 설치 / Install
 
@@ -30,7 +31,7 @@ Claude Code에서 다음처럼 말하면 스킬이 실행됩니다.
 진행 순서:
 
 1. **추출** `extract_refs.py` — HTML·PDF·텍스트에서 모든 참고문헌을 `refs.json`으로 뽑습니다. 합쳐지거나 쪼개진 항목은 이 단계에서 바로잡습니다.
-2. **자동 1차** `resolve_refs.py` — DOI 해석, Crossref·OpenAlex 일괄 조회, 6영역(제목·저자·자료유형·출처·연도·권호쪽수) 자동 대조. 영문 학술지 논문 대부분이 여기서 확정됩니다.
+2. **자동 1차** `resolve_refs.py` — DOI 해석, Crossref·OpenAlex 일괄 조회, 6영역(제목·저자·자료유형·출처·연도·권호쪽수) 자동 대조. 
 3. **판정** `grade.py` — 미해결 항목만 Claude가 검색 순서(식별자 → 학술 DB → 발행기관 → 웹)대로 확인합니다. 항목당 누적 15회 조회 상한, WebSearch는 항목당 2회. 중국어 문헌은 CNKI 1회 조회 루틴을 먼저 거칩니다. 모든 조회와 판정 근거가 `work.json`에 기록됩니다.
 4. **보고서** `report.py` — `report.md`(항목별 표, F·B 상세, 기준)와 `summary.json`. 판정은 스크립트가 계산합니다.
 
@@ -41,9 +42,9 @@ Claude Code에서 다음처럼 말하면 스킬이 실행됩니다.
 | 등급 | 의미 |
 |---|---|
 | **C** | 실재가 확인되고 차이가 없거나 오타·표기·판본 차이로 설명됨 |
-| **B** | 실재가 확인되지만 주요 서지 영역 **한 곳**에 중대한 오류 |
-| **F** | 적절한 조회 후에도 확인되지 않음 / DOI·URL이 **다른 문헌**을 가리킴 / **두 영역 이상** 중대한 오류 / 정체성을 바꾸는 교체(저자 전원 교체 등) |
-| **U** | 15회 조회 후에도 판단 불가, 후보 없음, 비학술 자료, 접근 제한 |
+| **B** | 실재가 확인되지만 주요 서지 영역 **한 곳**에 경미한 오류 |
+| **F** | 적절한 조회 후에도 확인되지 않음 / DOI·URL이 **다른 문헌**을 가리킴 / **두 영역 이상** 중대한 오류 / **한 영역**의 정체성이 바뀌는 심각한 오류(저자 전원 교체 등) |
+| **U** | 웹 15회 조회 후에도 판단 불가, 후보 없음, 비학술 자료, 접근 제한 |
 
 논문 판정: F 1건 이상 또는 B 3건 이상 → **의심 검토 대상**, 그 외 U 1건 이상 → **판단 보류**, 그 외 → **의심 기준 미해당**.
 
@@ -67,7 +68,14 @@ agents/ref-verifier.md                    # 항목이 많을 때 병렬로 쓰�
 
 ## 배경 / Background
 
-2026년 한국 학위논문 1,000편과 KCI 학술지 논문 3,000편의 참고문헌 약 4만 건을 같은 기준으로 검증한 작업에서 정리된 절차와 판정 규칙을 공개 도구로 옮긴 것입니다.
+2025~26년 한국연구재단 KCI 학술지 논문 2000편과 전국 221개 대학 학위논문 1000편을 검증한 아래 기사의 작업에서 정리된 절차와 판정 규칙을 공개 도구로 옮긴 것입니다.
+
+[배경 기사]
+우수 학술지 논문 10편 중 1편꼴로 ‘AI 표절’ 의심
+https://www.khan.co.kr/article/202611260700021
+
+“너도 AI 썼지” 불신 팽배…AI 부정활용에 골머리 앓는 학회들
+https://www.khan.co.kr/article/202611260700011
 
 ## License
 
