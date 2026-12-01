@@ -14,7 +14,7 @@ authors, no "limitations" section.
 Read `${CLAUDE_SKILL_DIR}/references/grading-rules.md` and `${CLAUDE_SKILL_DIR}/references/search-playbook.md`
 before grading anything. They are the standard; this file is the procedure.
 
-Scripts (stdlib only; PDF input needs `pip install pypdf`). Always call them as **one literal command**,
+Scripts (stdlib only; PDF input additionally needs the `pypdf` package). Always call them as **one literal command**,
 with `-I`, from outside the download folder, every option value double-quoted:
 
 ```
