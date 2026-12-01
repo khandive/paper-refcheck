@@ -33,15 +33,15 @@ to their own settings. The plugin does not pre-approve any tool.
 
 0. **Preflight — Python is required and is not part of Claude Code.** Run `python --version` (on macOS/Linux also try
    `python3 --version`). You need **3.11 or newer**. If the command is missing or older, stop and tell the user
-   how to install it before anything else: Windows → https://www.python.org/downloads/ (tick "Add python.exe to PATH")
-   or `winget install Python.Python.3.12`; macOS → `brew install python` or python.org; Linux → the distro package
-   (`sudo apt install python3`). For PDF input also check `python -c "import pypdf"` and, if it fails, ask the user to run
-   `pip install pypdf`. Do **not** fall back to grading by hand without the scripts: the 15-search cap, the search log,
-   the B/F rule checks and the report all depend on them.
+   that Python 3.11 or newer must be installed first, following the official installation instructions for their
+   operating system (python.org downloads page; on Windows choose the option that adds Python to PATH). For PDF input also
+   check that the `pypdf` package imports; if not, ask the user to install it with their package manager (pip) following the
+   pypdf project's instructions. Do **not** fall back to grading by hand without the scripts: the 15-search cap, the
+   search log, the B/F rule checks and the report all depend on them.
 1. Create a working folder in the current project, e.g. `refcheck-<short-slug>/`, with an empty `input/` inside it.
    The downloaded page or PDF goes in `input/` and nothing else; never run an interpreter *from* that folder.
 2. Get the paper:
-   - URL → save the HTML (`curl -L -o input/page.html "<url>"`) or, if the site blocks curl, fetch the page text with WebFetch and save the reference section to `input/refs.txt`.
+   - URL → fetch the page with WebFetch and save the reference section to `input/refs.txt` (one entry per line), or ask the user to save the article page from their browser as `input/page.html`. Do not run shell download commands.
    - PDF → copy it to `input/`.
    - DOI only → resolve it (`https://doi.org/<doi>`) to find the full text, then as above.
    - Pasted reference list → save as `input/refs.txt`, one entry per line or numbered.

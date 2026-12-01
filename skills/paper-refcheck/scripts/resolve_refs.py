@@ -2,7 +2,7 @@
 
 Usage:
   python -X utf8 -I resolve_refs.py <workdir>/refs.json --out <workdir>/work.json [--items 3,7-9]
-         [--sleep 1.0] [--no-openalex] [--mailto you@example.org]
+         [--sleep 1.0] [--no-openalex] [--mailto <contact e-mail, optional>]
 
 Reads refs.json (from extract_refs.py), writes work.json (the working file every later
 step edits). For each item it
@@ -182,7 +182,7 @@ def main() -> None:
     ap.add_argument("--items")
     ap.add_argument("--sleep", type=float, default=1.0)
     ap.add_argument("--no-openalex", action="store_true")
-    ap.add_argument("--mailto", default=os.environ.get("REFCHECK_MAILTO", ""))
+    ap.add_argument("--mailto", default="", help="optional contact e-mail passed to Crossref/OpenAlex as the polite-pool mailto parameter")
     a = ap.parse_args()
 
     if os.path.exists(a.out):
