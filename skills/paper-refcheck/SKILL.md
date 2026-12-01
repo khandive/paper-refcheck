@@ -2,7 +2,6 @@
 name: paper-refcheck
 description: Reference hallucination check for a whole paper. Extracts EVERY reference from a paper (URL/HTML, PDF, DOI, or pasted reference list), confirms each cited work exists via DOI → Crossref/OpenAlex → KCI·RISS·국회도서관·국립중앙도서관·PubMed·CNKI → publisher/repository → web search (≤15 searches per reference), grades each C/B/F/U, and gives a paper-level verdict with a Markdown report. Use whenever someone asks to verify, fact-check, or hallucination-check a paper's references / bibliography / 참고문헌 검증 / 인용 실재 확인 / 参考文献核查. Not for in-text citation checks, plagiarism, or body-text review.
 license: MIT
-allowed-tools: Bash(python -X utf8 -I ${CLAUDE_SKILL_DIR}/scripts/*) Bash(python3 -X utf8 -I ${CLAUDE_SKILL_DIR}/scripts/*) WebSearch WebFetch Read
 ---
 
 # paper-refcheck — does every cited work actually exist?
@@ -26,6 +25,9 @@ python -X utf8 -I ${CLAUDE_SKILL_DIR}/scripts/cnki_search.py   "<题名>" --work
 python -X utf8 -I ${CLAUDE_SKILL_DIR}/scripts/report.py        <work>/work.json --out <work>/report.md --json <work>/summary.json [--lang ko|en]
 ```
 (On macOS/Linux use `python3` if `python` is missing.) Run `--help` on any script for details.
+Claude Code will ask permission for each script run and web lookup unless the user allows them; a user who wants
+fewer prompts can add rules such as `Bash(python -X utf8 -I *paper-refcheck/scripts/*)`, `WebSearch`, `WebFetch`
+to their own settings. The plugin does not pre-approve any tool.
 
 ## 0. Set up
 
