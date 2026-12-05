@@ -6,6 +6,7 @@
 
 인공지능 도구에서 사용하는 스킬(skill)은 한 번 쓰면 끝나는 지시인 ‘프롬프트’와 달리 AI가 특정 종류의 일을 잘 할 수 있도록 미리 묶어 둔 반복용 작업꾸러미라고 보면 됩니다. 클로드 코드 사용자는 아래 방법대로 설치하고 사용하면 됩니다. 클로드 PC 앱 이용자는 왼쪽 메뉴 중 ‘플러그인’을 선택한 뒤 ‘추가’ 버튼을 누르고 깃허브의 파일을 통째로 압축파일로 내려받아 올리면 스킬이 만들어집니다. 그런 뒤 논문을 작업 폴더에 넣거나 업로드하고 ‘이 논문의 참고문헌을 검증해줘’라고 지시하면 자동으로 스킬이 활성화돼 검증이 진행되고 최종 결과 보고서가 만들어집니다.
 
+
 ## 설치
 
 Claude Code 세션 안에서:
@@ -23,6 +24,7 @@ Claude Code 세션 안에서:
 - 스크립트는 표준 라이브러리만 씁니다. PDF 입력에만 `pip install pypdf`(또는 pymupdf / pdfminer.six)가 필요합니다.
 - 외부 API 키는 필요 없습니다. Crossref·OpenAlex는 공개 API를 그대로 씁니다.
 - 클로드 PC앱에서 사용할 때는 파이썬 설치는 필요없지만, 일부 기능이 제한될 수 있습니다.
+
 
 ## 사용
 
@@ -42,6 +44,7 @@ Claude Code 혹은 클로드 PC앱에서 다음처럼 말하면 스킬이 실행
 
 작업 중단 뒤에도 같은 `work.json`으로 이어서 할 수 있습니다(긴 논문은 여러 세션에 나누어 진행).
 
+
 ## 판정 기준
 
 | 등급 | 의미 |
@@ -55,11 +58,11 @@ Claude Code 혹은 클로드 PC앱에서 다음처럼 말하면 스킬이 실행
 
 전체 기준은 [`skills/paper-refcheck/references/grading-rules.md`](skills/paper-refcheck/references/grading-rules.md), 검색 순서는 [`search-playbook.md`](skills/paper-refcheck/references/search-playbook.md)에 있습니다.
 
+
 ## 결과 해석에 관한 고지 / Important
 
 이 도구는 참고문헌 항목이 **공개 기록에서 확인되는지**를 기록합니다. F는 "정해진 조회 절차 안에서 확인되지 않았거나 식별자가 다른 문헌을 가리킨다"는 뜻이며, 저자의 의도나 연구 부정에 대한 판단이 아닙니다. 접근이 제한된 자료, 오래된 회색문헌, 비영어·비한국어 문헌은 실재하더라도 U나 F로 남을 수 있습니다. F·B 항목은 원문과 대조해 재확인한 뒤 활용하십시오.
 
-The tool never solves CAPTCHAs, never logs in, and never works around access blocks; sites that block automated access are recorded as `blocked` and the item is graded on what remains.
 
 ## 네트워크 접근과 데이터 처리
 
@@ -74,7 +77,8 @@ The tool never solves CAPTCHAs, never logs in, and never works around access blo
 
 선택 사항으로 `resolve_refs.py`에 `--mailto` 옵션으로 연락용 이메일을 직접 지정하면 그 이메일이 Crossref·OpenAlex 요청에 `mailto` 매개변수로 함께 전송됩니다. 환경변수나 설정 파일은 읽지 않습니다. 두 서비스는 연락처를 밝힌 프로그램을 더 안정적인 서버(polite pool)로 보내 주며, 그 이메일은 서버에 과부하가 생겼을 때 연락하는 용도로만 씁니다. 설정하지 않으면 아무것도 보내지 않고 익명으로 조회하며 기능은 같습니다. 스크립트는 로그인·쿠키·CAPTCHA 우회를 하지 않으며, 접근이 막힌 사이트는 `blocked`로 기록하고 넘어갑니다.
 
-## 폴더 구조 / Layout
+
+## 폴더 구조
 
 ```
 .claude-plugin/plugin.json, marketplace.json
@@ -84,7 +88,8 @@ skills/paper-refcheck/scripts/            # extract_refs.py, resolve_refs.py, gr
 agents/ref-verifier.md                    # 항목이 많을 때 병렬로 쓰는 검증자 에이전트
 ```
 
-## 배경 / Background
+
+## 배경
 
 2025~26년 한국연구재단 KCI 학술지 논문 2000편과 전국 221개 대학 학위논문 1000편을 검증한 아래 기사의 작업에서 정리된 절차와 판정 규칙을 공개 도구로 옮긴 것입니다.
 
