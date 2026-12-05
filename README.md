@@ -1,13 +1,12 @@
-# 논문 참고문헌 실재 확인(hallucination check) 스킬
+# 논문 참고문헌 실재 확인 스킬
 
 **경향신문 <유령문헌의 습격> 기획**
 
-논문 한 편의 참고문헌을 **전부** 뽑아, 인용된 문헌이 실제로 존재하는지 공개 서지 데이터베이스와 발행기관 자료로 확인하고, 항목마다 C/B/F/U 등급을 매긴 뒤 논문 단위 판정과 보고서를 만듭니다.
+논문 한 편의 참고문헌을 **전부** 뽑아, 인용된 문헌이 실제로 존재하는지 공개 서지 데이터베이스와 발행기관 자료로 확인하고, 항목마다 C/B/F/U 등급을 매긴 뒤 논문 단위 판정과 보고서를 만듭니다. 현재 클로드, 클로드코드에서만 사용가능합니다.
 
-*A Claude Code
-skill that extracts every reference of a paper, confirms each cited work exists (DOI → Crossref/OpenAlex → KCI·RISS·국회도서관·국립중앙도서관·PubMed·CNKI → publisher/repository → web search), grades each C/B/F/U within a 15-search cap, and writes a paper-level verdict and Markdown report.*
+인공지능 도구에서 사용하는 스킬(skill)은 한 번 쓰면 끝나는 지시인 ‘프롬프트’와 달리 AI가 특정 종류의 일을 잘 할 수 있도록 미리 묶어 둔 반복용 작업꾸러미라고 보면 됩니다. 클로드 코드 사용자는 아래 방법대로 설치하고 사용하면 됩니다. 클로드 PC 앱 이용자는 왼쪽 메뉴 중 ‘플러그인’을 선택한 뒤 ‘추가’ 버튼을 누르고 깃허브의 파일을 통째로 압축파일로 내려받아 올리면 스킬이 만들어집니다. 그런 뒤 논문을 작업 폴더에 넣거나 업로드하고 ‘이 논문의 참고문헌을 검증해줘’라고 지시하면 자동으로 스킬이 활성화돼 검증이 진행되고 최종 결과 보고서가 만들어집니다.
 
-## 설치 / Install
+## 설치
 
 Claude Code 세션 안에서:
 
@@ -23,10 +22,11 @@ Claude Code 세션 안에서:
 - Claude Code **와 별도로 Python 3.11 이상이 설치되어 있어야 합니다.** Claude Code에는 파이썬이 포함되어 있지 않습니다. macOS·Linux는 대개 `python3`가 이미 있고, Windows는 [python.org](https://www.python.org/downloads/)에서 설치하면서 "Add python.exe to PATH"를 체크하거나 `winget install Python.Python.3.12`로 설치합니다. 스킬은 시작할 때 버전을 확인하고 없으면 설치 방법을 안내한 뒤 멈춥니다.
 - 스크립트는 표준 라이브러리만 씁니다. PDF 입력에만 `pip install pypdf`(또는 pymupdf / pdfminer.six)가 필요합니다.
 - 외부 API 키는 필요 없습니다. Crossref·OpenAlex는 공개 API를 그대로 씁니다.
+- 클로드 PC앱에서 사용할 때는 파이썬 설치는 필요없지만, 일부 기능이 제한될 수 있습니다.
 
-## 사용 / Usage
+## 사용
 
-Claude Code에서 다음처럼 말하면 스킬이 실행됩니다.
+Claude Code 혹은 클로드 PC앱에서 다음처럼 말하면 스킬이 실행됩니다.
 
 - `https://... 이 논문의 참고문헌을 검증해줘`
 - `이 PDF의 참고문헌 전부 실재 확인해줘`
@@ -42,7 +42,7 @@ Claude Code에서 다음처럼 말하면 스킬이 실행됩니다.
 
 작업 중단 뒤에도 같은 `work.json`으로 이어서 할 수 있습니다(긴 논문은 여러 세션에 나누어 진행).
 
-## 판정 기준 / Grades
+## 판정 기준
 
 | 등급 | 의미 |
 |---|---|
@@ -61,7 +61,7 @@ Claude Code에서 다음처럼 말하면 스킬이 실행됩니다.
 
 The tool never solves CAPTCHAs, never logs in, and never works around access blocks; sites that block automated access are recorded as `blocked` and the item is graded on what remains.
 
-## 네트워크 접근과 데이터 처리 / Network access and data handling
+## 네트워크 접근과 데이터 처리
 
 이 플러그인의 스크립트가 외부로 보내는 것은 **참고문헌 항목의 서지 텍스트**(저자·제목·학술지·연도 등)와 DOI뿐입니다. 논문 본문, 사용자 정보, 작업 폴더의 다른 파일은 보내지 않으며, 어떤 결과도 외부에 저장하지 않습니다. 모든 결과는 로컬 작업 폴더의 `refs.json`·`work.json`·`report.md`에만 기록됩니다.
 
@@ -73,8 +73,6 @@ The tool never solves CAPTCHAs, never logs in, and never works around access blo
 | Claude의 WebSearch / WebFetch 도구 | SKILL.md 지시에 따라 Claude가 호출 | 검색어, 공개 기록 페이지 URL | 학술 DB·발행기관·웹 검색 |
 
 선택 사항으로 `resolve_refs.py`에 `--mailto` 옵션으로 연락용 이메일을 직접 지정하면 그 이메일이 Crossref·OpenAlex 요청에 `mailto` 매개변수로 함께 전송됩니다. 환경변수나 설정 파일은 읽지 않습니다. 두 서비스는 연락처를 밝힌 프로그램을 더 안정적인 서버(polite pool)로 보내 주며, 그 이메일은 서버에 과부하가 생겼을 때 연락하는 용도로만 씁니다. 설정하지 않으면 아무것도 보내지 않고 익명으로 조회하며 기능은 같습니다. 스크립트는 로그인·쿠키·CAPTCHA 우회를 하지 않으며, 접근이 막힌 사이트는 `blocked`로 기록하고 넘어갑니다.
-
-*The scripts send only the bibliographic text of each reference (and its DOI) to Crossref, doi.org, OpenAlex and, for Chinese-script items, one CNKI search page. Nothing else leaves the machine, nothing is stored remotely, and results are written only to the local working folder. No credentials are used or requested.*
 
 ## 폴더 구조 / Layout
 
